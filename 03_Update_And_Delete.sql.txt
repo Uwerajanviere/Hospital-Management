@@ -1,0 +1,39 @@
+UPDATE appointments
+SET status = 'Completed'
+WHERE id = 1;
+
+DELETE FROM patients
+WHERE id = 3;
+
+SELECT p.*
+FROM patients p
+JOIN appointments a ON p.id = a.patient_id
+WHERE a.doctor_id = 1;
+
+SELECT *
+FROM medical_records
+WHERE patient_id = 2;
+
+SELECT doctor_id, COUNT(*) AS total_appointments
+FROM appointments
+GROUP BY doctor_id;
+
+SELECT doctor_id, COUNT(patient_id) AS total_patients
+FROM doctor_patient
+GROUP BY doctor_id;
+
+SELECT doctor_id, COUNT(patient_id)
+FROM doctor_patient
+GROUP BY doctor_id
+HAVING COUNT(patient_id) > 5;
+
+SELECT patient_id, COUNT(*)
+FROM medical_records
+GROUP BY patient_id
+HAVING COUNT(*) > 1;
+
+SELECT DATE_TRUNC('month', appointment_date) AS month,
+COUNT(*) AS total
+FROM appointments
+GROUP BY month
+ORDER BY month;

@@ -1,0 +1,31 @@
+INSERT INTO doctors (first_name, last_name, specialty, phone_number, email)
+VALUES
+('John','Doe','Cardiology','0781111111','john@hospital.com'),
+('Alice','Smith','Pediatrics','0782222222','alice@hospital.com'),
+('David','Brown','Neurology','0783333333','david@hospital.com');
+
+INSERT INTO patients (first_name,last_name,date_of_birth,gender,phone_number,email)
+VALUES
+('Michael','Johnson','1995-06-12','Male','0784444444','michael@mail.com'),
+('Sarah','Williams','1990-04-21','Female','0785555555','sarah@mail.com'),
+('Daniel','Mugisha','2000-02-15','Male','0786666666','daniel@mail.com');
+
+INSERT INTO doctor_patient VALUES
+(1,1),
+(1,2),
+(2,2),
+(3,3);
+
+INSERT INTO appointments (doctor_id, patient_id, appointment_date, status)
+VALUES
+(1,1,'2026-03-10 10:00','Scheduled'),
+(1,2,'2026-03-11 11:00','Completed'),
+(2,2,'2026-03-12 09:00','Scheduled'),
+(3,3,'2026-03-15 14:00','Scheduled');
+
+INSERT INTO medical_records (patient_id,doctor_id,diagnosis,treatment)
+VALUES
+(1,1,'Heart Disease','Medication'),
+(2,1,'Flu','Rest and medicine'),
+(2,2,'Child fever','Paracetamol'),
+(3,3,'Migraine','Painkillers');
